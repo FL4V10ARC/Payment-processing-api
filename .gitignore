@@ -31,4 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Configurações locais e credenciais
 src/main/resources/application.properties
+
