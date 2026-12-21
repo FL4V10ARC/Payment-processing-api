@@ -19,7 +19,8 @@ springdoc.swagger-ui.path=/swagger-ui.html
 management.endpoints.web.exposure.include=health,info,metrics
 
 # JWT
-jwt.secret=your-secret-key
+jwt.secret=your-base64-secret-key
+jwt.expiration=86400000
 
 # Redis
 spring.data.redis.host=localhost

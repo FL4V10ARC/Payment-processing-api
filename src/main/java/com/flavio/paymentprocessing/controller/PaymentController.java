@@ -4,6 +4,7 @@ import com.flavio.paymentprocessing.dto.*;
 import com.flavio.paymentprocessing.entity.User;
 import com.flavio.paymentprocessing.repository.UserRepository;
 import com.flavio.paymentprocessing.service.PaymentService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -21,7 +22,7 @@ public class PaymentController {
 
    @PostMapping
 public PaymentResponseDTO createPayment(
-        @RequestBody CreatePaymentRequestDTO request,
+        @RequestBody @Valid CreatePaymentRequestDTO request,
         @RequestHeader("Idempotency-Key") String idempotencyKey,
         Authentication authentication
 ) {
@@ -63,7 +64,7 @@ public PaymentResponseDTO createPayment(
     @PostMapping("/{id}/refund")
     public PaymentResponseDTO refundPayment(
             @PathVariable UUID id,
-            @RequestBody RefundRequestDTO request,
+            @RequestBody  @Valid RefundRequestDTO request,
             Authentication authentication
     ) {
         User user = getAuthenticatedUser(authentication);

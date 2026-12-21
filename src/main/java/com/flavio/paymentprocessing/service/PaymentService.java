@@ -14,6 +14,7 @@ import com.flavio.paymentprocessing.repository.PaymentAuditRepository;
 import com.flavio.paymentprocessing.repository.PaymentRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.UUID;
@@ -28,6 +29,7 @@ public class PaymentService {
     private final ObjectMapper objectMapper;
     private final OutboxEventRepository outboxEventRepository;
 
+    @Transactional
     public PaymentResponseDTO createPayment(
             CreatePaymentRequestDTO request,
             User user,
@@ -112,6 +114,7 @@ public class PaymentService {
                 .toList();
     }
 
+    @Transactional
     public PaymentResponseDTO refundPayment(UUID paymentId, RefundRequestDTO request, User user) {
         Payment payment = findPaymentById(paymentId);
 
